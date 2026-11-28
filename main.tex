@@ -10,6 +10,8 @@
 \usepackage{graphicx}
 \usepackage[backend=biber,style=ieee]{biblatex}
 \usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=3pt, leftmargin=*}
 
 \addbibresource{referencias.bib}
 
@@ -44,20 +46,63 @@
 
 % ---------- Análisis (máximo 1 página) ----------
 \section*{1. Descripción del caso}
-% Qué empresa, qué sistema y a qué escala, con cifras citadas.
-% Ejemplo de cita: \cite{uber2020doma}
+Uber ofrece servicios de movilidad, entrega de alimentos y transporte
+de mercancías mediante plataformas digitales. En 2020 operaba con
+aproximadamente 2\,200 microservicios críticos, clasificados en 70
+dominios funcionales. Ante esta escala, desarrolló una arquitectura de
+microservicios orientada a dominios (DOMA) para controlar la
+complejidad de su infraestructura distribuida \cite{uber2020doma}.
 
 \section*{2. Por qué eligió este estilo y qué tenía antes}
-% El monolito inicial, los problemas al crecer y el paso a microservicios y luego a DOMA.
+Entre 2012 y 2013, Uber funcionaba principalmente con dos servicios
+monolíticos que, al crecer la empresa, presentaron problemas de
+disponibilidad, despliegue y dependencia entre equipos. Por ello
+adoptó microservicios, una migración ampliamente estudiada en la
+literatura \cite{abgaz2023decomposition}. El aumento de servicios
+generó después problemas de coordinación y mantenimiento, por lo que
+Uber evolucionó hacia DOMA \cite{uber2020doma}.
 
 \section*{3. Beneficios obtenidos}
-% Datos medibles que da la fuente.
+\begin{itemize}
+  \item \textbf{Integración más rápida:} En una de las primeras
+  plataformas con extensiones, integrar una nueva funcionalidad pasó
+  de tres días a tres horas.
+  \item \textbf{Menor tiempo de incorporación:} Entre 25\% y 50\%
+  menos tiempo para que un nuevo equipo empiece a usar una plataforma.
+  \item \textbf{Reducción de costos:} Los costos de soporte de las
+  plataformas bajaron con frecuencia un orden de magnitud.
+\end{itemize}
+Estos resultados fueron reportados por Uber en 2020 \cite{uber2020doma}.
 
 \section*{4. Desafíos y cómo los resolvió}
-% Complejidad de miles de microservicios, depuración, etc., y cómo DOMA los atacó.
+El principal desafío fue rastrear errores: en un caso fue necesario
+revisar unos 50 servicios de 12 equipos distintos \cite{uber2020doma}.
+DOMA lo resolvió con cuatro mecanismos:
+\begin{itemize}
+  \item \textbf{Dominios:} Agrupan microservicios según su
+  responsabilidad funcional.
+  \item \textbf{Capas:} ordenan los dominios para controlar las
+  dependencias.
+  \item \textbf{Gateways:} Dan un punto de acceso único que oculta la
+  estructura interna de cada dominio.
+  \item \textbf{Extensiones:} Permiten añadir funcionalidades sin
+  modificar la implementación central.
+\end{itemize}
+Estos problemas coinciden con los desafíos de diseño que la literatura
+reporta para los microservicios \cite{velepucha2023survey}.
 
 \section*{5. Aplicación al PFC}
-% Qué se tomaría para el sistema del CRTV y qué no, y por qué.
+En el PFC, el equipo dividió el sistema del Centro de Revisión Técnica
+Vehicular en dos servicios: Inspecciones, y Turnos y Pagos. De DOMA
+tomaría la organización por dominio de negocio, ya que cada servicio
+corresponde a un proceso distinto del centro, y un gateway como único
+punto de entrada, uno de los patrones más usados en la industria
+\cite{waseem2021design}. No tomaría las capas ni las extensiones: Uber
+las necesitó para coordinar a miles de ingenieros, mientras que
+nuestro equipo tiene cuatro integrantes y dos servicios. El propio
+artículo advierte que, en organizaciones pequeñas, el beneficio de los
+microservicios probablemente no compensa la complejidad que añaden
+\cite{uber2020doma}.
 
 % ---------- Referencias ----------
 \newpage
@@ -85,9 +130,27 @@
 \end{center}
 
 \subsection*{A.2 Ejemplo de primera mano}
-% Un sistema que uses o conozcas en el que reconozcas microservicios.
+Uso con frecuencia la aplicación de banca móvil del Banco Pichincha.
+En algunas ocasiones, servicios como la recarga de saldo al celular o
+el pago de la planilla de luz dejan de funcionar y la aplicación
+muestra que no se pueden utilizar en ese momento; sin embargo, el
+resto de la aplicación sigue funcionando con normalidad. Este
+comportamiento indica que cada servicio opera de forma independiente,
+de modo que la falla de uno no afecta a los demás, como ocurre en una
+arquitectura de microservicios. En la aplicación reconozco dominios
+como las transferencias a otras cuentas y bancos, el pago de servicios
+básicos como la luz y el pago de colegiaturas.
+
 
 \subsection*{A.3 Declaración de uso de inteligencia artificial}
-% Qué herramienta usaste, para qué y qué partes son de tu autoría.
+Para esta actividad se utilizó el asistente de inteligencia artificial
+Claude (Anthropic) como apoyo en las siguientes tareas: proponer
+posibles casos de estudio, guiar la creación del repositorio y la
+estructura del documento en \LaTeX{}, sugerir referencias académicas
+candidatas y revisar la redacción del análisis.
 
+Aparte sin ayuda de la IA se verificó personalmente cada DOI y comprobó que autores, año,
+título, revista, volumen y páginas coincidieran con la obra citada.
+La lectura y el subrayado de la fuente principal, la selección de los
+datos, redacción y la revisión final del contenido son de autoría propia.
 \end{document}
